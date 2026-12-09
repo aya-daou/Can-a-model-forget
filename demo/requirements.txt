@@ -1,0 +1,8 @@
+# Install with (Anaconda Prompt, inside the "demo" environment):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+streamlit>=1.30
+numpy
+pandas
+pillow
+medmnist

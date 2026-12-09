@@ -1,0 +1,9 @@
+# Versions of the training environment documented in the report (Appendix C).
+# On a GPU machine, install the CUDA build of torch from https://pytorch.org first.
+torch==2.14.1
+torchvision==0.29.1
+medmnist==3.0.2
+numpy==2.4.6
+# TODO (team): pin the versions of anything else your code imports, e.g. pandas, matplotlib, scipy, scikit-learn
+pandas
+matplotlib

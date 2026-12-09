@@ -1,0 +1,124 @@
+{
+  "created": "2026-11-25",
+  "dataset": "PathMNIST (MedMNIST v2), 28x28, 9 classes",
+  "license": "CC BY 4.0",
+  "medmnist_package_version": "3.0.2",
+  "source_note": "train/val from NCT-CRC-HE-100K; test from CRC-VAL-HE-7K (different clinical center) -> test is NEVER used as non-members",
+  "id_meaning": "row index in the official PathMNIST train split",
+  "class_names": {
+    "0": "adipose",
+    "1": "background",
+    "2": "debris",
+    "3": "lymphocytes",
+    "4": "mucus",
+    "5": "smooth muscle",
+    "6": "normal colon mucosa",
+    "7": "cancer-associated stroma",
+    "8": "colorectal adenocarcinoma epithelium"
+  },
+  "preprocessing": "uint8 HWC -> float CHW / 255 (range [0,1]); no mean/std normalization; no augmentation. Pass mean=None, std=None to build_loaders.",
+  "seeds": {
+    "pool": 20261124,
+    "rand_forget": 20261125,
+    "tuning": 20261126
+  },
+  "forgotten_class": {
+    "id": 4,
+    "name": "mucus"
+  },
+  "counts": {
+    "official": {
+      "train": 89996,
+      "val": 10004,
+      "test": 7180
+    },
+    "official_per_class": {
+      "train": [
+        9366,
+        9509,
+        10360,
+        10401,
+        8006,
+        12182,
+        7886,
+        9401,
+        12885
+      ],
+      "val": [
+        1041,
+        1057,
+        1152,
+        1156,
+        890,
+        1354,
+        877,
+        1045,
+        1432
+      ],
+      "test": [
+        1338,
+        847,
+        339,
+        634,
+        1035,
+        592,
+        741,
+        421,
+        1233
+      ]
+    },
+    "pool": 9000,
+    "pool_per_class": [
+      937,
+      951,
+      1036,
+      1040,
+      801,
+      1218,
+      789,
+      940,
+      1288
+    ],
+    "members": 80996,
+    "members_per_class": [
+      8429,
+      8558,
+      9324,
+      9361,
+      7205,
+      10964,
+      7097,
+      8461,
+      11597
+    ],
+    "rand_forget": 4050,
+    "rand_forget_per_class": [
+      447,
+      439,
+      468,
+      442,
+      350,
+      533,
+      352,
+      396,
+      623
+    ],
+    "class_forget": 7205,
+    "rand_retain": 76946,
+    "class_retain": 73791,
+    "retain_tuning": 5000
+  },
+  "fingerprints": {
+    "pool": "bfc44ad3afb9ea72",
+    "members": "d99bd145cb26d149",
+    "rand_forget": "d6e24239765f3dc7",
+    "class_forget": "445c53a5bbe4ef18",
+    "rand_tuning": "f51b1059aa8c6e70",
+    "class_tuning": "1dee351daad2b160"
+  },
+  "files": {
+    "split_rand.npz": "forget, retain, non_member, retain_tuning",
+    "split_class.npz": "forget, retain, non_member, retain_tuning",
+    "members.npy": "train minus pool (original-model training set)"
+  }
+}
