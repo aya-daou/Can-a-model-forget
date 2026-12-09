@@ -1,0 +1,11 @@
+# Too large for GitHub: shared through Google Drive instead
+data/
+demo/data/
+checkpoints/
+*.pt
+*.pth
+runs/
+splits_check/
+# Python / Jupyter clutter
+__pycache__/
+.ipynb_checkpoints/
