@@ -61,8 +61,7 @@ Can-a-model-forget/
 
 ## Setup
 
-We used Python 3.12 and trained on one NVIDIA T4 GPU (on Kaggle and Google Colab). The demo runs on a normal laptop
-without a GPU.
+We trained on one NVIDIA T4 GPU. The original and retrained models were trained on Kaggle (Python 3.13, PyTorch 2.11.0) and the unlearning runs on Google Colab (PyTorch 2.14.1, see Appendix C of our report). The demo uses Python 3.12 on a normal laptop without a GPU.
 
 ```bash
 pip install -r requirements.txt
