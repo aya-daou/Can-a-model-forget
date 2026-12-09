@@ -1,0 +1,43 @@
+{
+  "seed": 20261127,
+  "n_images": 89996,
+  "n_shadow": 16,
+  "fingerprint": "cbe7e4a10b0e331a",
+  "train_size_per_shadow": [
+    44832,
+    44917,
+    45053,
+    44922,
+    45009,
+    45041,
+    45024,
+    45186,
+    45103,
+    44893,
+    45104,
+    45001,
+    45225,
+    44951,
+    44907,
+    44800
+  ],
+  "rule": "each image trains exactly 8 of 16 shadows, and exactly 4 of shadows 1-8",
+  "run_ids": [
+    "shadow-all-none-k1",
+    "shadow-all-none-k2",
+    "shadow-all-none-k3",
+    "shadow-all-none-k4",
+    "shadow-all-none-k5",
+    "shadow-all-none-k6",
+    "shadow-all-none-k7",
+    "shadow-all-none-k8",
+    "shadow-all-none-k9",
+    "shadow-all-none-k10",
+    "shadow-all-none-k11",
+    "shadow-all-none-k12",
+    "shadow-all-none-k13",
+    "shadow-all-none-k14",
+    "shadow-all-none-k15",
+    "shadow-all-none-k16"
+  ]
+}
