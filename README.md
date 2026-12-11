@@ -136,7 +136,38 @@ command again with `--resume` and it continues from the last saved checkpoint.
 
 ### 4. Unlearning with SalUn
 
-> **TODO (Mateo):** the commands or the notebook to run.
+The SalUn implementation and correctness tests are available in
+`person_d/salun/`. The executed seed-1 exploratory and tuning
+notebooks are available in `notebooks/`.
+
+Use the frozen dataset splits and the corresponding original
+model checkpoint for each seed. The tuning notebook expects
+the integrated archive named `PartD_H1_H3_Integrated_Nov25.zip`
+and the original checkpoint archive `orig_s1.zip`.
+
+The final configurations are:
+
+| Scenario | Learning rate | Epochs | Mask ratio |
+|---|---:|---:|---:|
+| Random forgetting | 0.001 | 10 | 50% |
+| Class forgetting | 0.013 | 10 | 50% |
+
+Both configurations use SGD with momentum 0.9, batch size 128,
+zero weight decay, and mixed precision. Each epoch consists
+of an incorrect-label forget pass followed by a true-label
+retain pass.
+
+The final run manifest for seeds 1–3 is available in
+`person_d/logs/D_SalUn_H8_Run_Manifest.csv`.
+
+The final seed-2/3 execution notebook is not included in the
+current archive. Reported performance metrics are obtained
+using the common evaluation pipeline rather than the tuning
+notebooks.
+
+The supplementary reference-style SalUn evaluation results
+and provenance are available in `results/supplementary/`.
+These are separate from the frozen primary results.
 
 ### 5. Shadow models and attacks
 
@@ -145,12 +176,35 @@ command again with `--resume` and it continues from the last saved checkpoint.
 
 ### 6. Trade-off figures
 
-> **TODO (Mateo):** check this command.
+From the repository root, install the analysis dependencies:
 
 ```bash
-python analysis/D_Tradeoff_Analysis.py --master-table results/master_table_FROZEN_Dec9.csv \
-    --cost-logs tradeoff_inputs --output-dir D_analysis
+pip install pandas numpy matplotlib
 ```
+
+Run the trade-off analysis:
+
+```bash
+python analysis/D_Tradeoff_Analysis.py \
+    --master-table results/master_table_FROZEN_Dec9.csv \
+    --cost-logs analysis/tradeoff_inputs \
+    --output-dir D_analysis
+```
+
+The script joins 36 scenario evaluation rows with 33 unique
+computational-cost records, producing 24 complete unlearning
+trade-off records.
+
+The archived reference outputs are available in
+`analysis/reference_outputs/`.
+
+Reproduction was verified on December 11, 2026, using the
+frozen December 9 master table and original computational-cost
+inputs. All four generated CSV files and both PNG figures
+matched the archived outputs byte for byte.
+
+Wall-clock timing is documented separately in the executed
+same-GPU timing notebook and its corresponding CSV.
 
 ## Final results
 
