@@ -1,0 +1,48 @@
+# Official-reference SalUn raw evaluation rows — 9 December 2026
+
+## Purpose
+This sidecar accompanies the six-run original/reference SalUn supplementary comparison. These rows are separate from the frozen primary 33-checkpoint success-rule analysis and must not be merged into its rankings or success calculations.
+
+## Uploaded raw extracts
+- `SalUn_OfficialReference_Master_Rows_Dec9.csv`: 6 master rows, one for each original-reference SalUn run.
+- `SalUn_OfficialReference_Attack_Rows_Dec9.csv`: 18 attack rows, three attacks per run (online LiRA, offline LiRA, online RMIA).
+
+## Run IDs
+### rand
+- `unlearn-rand-salun-s1`
+- `unlearn-rand-salun-s2`
+- `unlearn-rand-salun-s3`
+### class
+- `unlearn-class-salun-s1`
+- `unlearn-class-salun-s2`
+- `unlearn-class-salun-s3`
+
+## Attack-sample verification
+Fingerprints in the six-row master extract match the `attack_sets_manifest.json` in the shared C evaluation package:
+- Random: 4,050 members (`d6e24239765f3dc7`) and 4,050 non-members (`83dab535ca51a3bd`).
+- Class: 801 members (`46abff547cf6ec71`) and 801 non-members (`9105bf10c293c8be`).
+Both attack-set NPZ files were SHA-256 checked against the shared `C_package_v1.2_code.zip`; they are byte-identical to the attack-set files bundled with the original-reference comparison package.
+
+## Shadow-bank verification
+All 18 attack rows report `n_shadow = 8`. The evaluation runner explicitly reuses `shadow-all-none-k1.npz` through `shadow-all-none-k8.npz`; it does not train new shadow models. The eight files in the original-reference package were SHA-256 compared against the eight files in `04_results/scores/shadow_scores`; all eight are byte-identical.
+
+| Shadow file | SHA-256 |
+|---|---|
+| `shadow-all-none-k1.npz` | `56d4db14ec73134607ff2dd19061c5f5752cb3fa7983fc69f4618b1fac5ae12d` |
+| `shadow-all-none-k2.npz` | `203dc3153d22673d1ecdaab19f40fa81c5317d6e8e0512fa140c515b56380ecd` |
+| `shadow-all-none-k3.npz` | `70fbe62239c6a3aa684161a4f188895eba58072fe7b6075dda0e0e9d4ad034fa` |
+| `shadow-all-none-k4.npz` | `22bcf449c55e06783fdeb0193b1c8cb93d09dfc8cb980636068ca6da60665c0c` |
+| `shadow-all-none-k5.npz` | `8634911e894f8bdeda2d49fb3c2117b34fb48b23a5145dabd9cb0eff84395e48` |
+| `shadow-all-none-k6.npz` | `384ddd65d8e8ad18be6342865fb9accb8bcbb66b9bcc1874ac8519588ee48f20` |
+| `shadow-all-none-k7.npz` | `e40b599c86e553b0f53d72367e8aef141f4361d14383e9ab4053c51b8e666530` |
+| `shadow-all-none-k8.npz` | `031a0069517855bac9446e68ede5512c6723b82525c3106522f3d8161a81e6c4` |
+
+## Scope and interpretation
+- These are the raw evaluation rows for the six official-reference SalUn runs, not new primary results.
+- The primary frozen files remain `master_table_FROZEN_Dec9.csv`, `attack_table_FROZEN_Dec9.csv`, and `summary_by_method_FROZEN_Dec9.csv`.
+- The original-reference comparison remains supplementary and must be presented separately from the pre-registered success-rule calculation.
+- The implementation is an official-reference port to PathMNIST, not an unmodified run of the original repository.
+
+## File integrity
+- `SalUn_OfficialReference_Master_Rows_Dec9.csv`: 1734 bytes; SHA-256 `99f964ac1c939bb58ec9ee62b98b2f7f60ee8a9b449dae1be1316dbd368c1407`.
+- `SalUn_OfficialReference_Attack_Rows_Dec9.csv`: 2230 bytes; SHA-256 `6c67a21522d6cb78a65d5640ebf728bd0cac2c19d1d74e0cc9e2ad351cba0d0b`.

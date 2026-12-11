@@ -1,0 +1,3 @@
+scenario,method,n_seeds,steps_mean,steps_sd,forward_examples_mean,forward_examples_sd,backward_examples_mean,backward_examples_sd,total_pass_examples_mean,total_pass_examples_sd,wall_seconds_mean,wall_seconds_sd,gpu_type,platform
+class,salun,3,6338.666666666667,0.5773502691896257,817165.0,0.0,817165.0,0.0,1634330.0,0.0,447.222123026,10.090542957583622,Tesla T4,colab
+rand,salun,3,6338.333333333333,0.5773502691896257,814010.0,0.0,814010.0,0.0,1628020.0,0.0,442.5072946346666,13.164440795786344,Tesla T4,colab
