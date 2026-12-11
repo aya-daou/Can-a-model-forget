@@ -156,8 +156,9 @@ batch size 128, and mixed precision.
 Class GA is retained as a failed-utility diagnostic because
 none of its four tuning configurations met the utility constraint.
 
-The notebook documents the required input archives and verifies
-their SHA-256 hashes before training.
+The notebook loads the frozen splits from GitHub and the
+original checkpoints from Google Drive, verifying their
+SHA-256 hashes before training.
 
 - Set `RUN_TUNING=True` to reproduce the 24 tuning configurations.
 - Set `RUN_FINAL=True` to reproduce the 18 final runs across seeds 1–3
