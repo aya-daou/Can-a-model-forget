@@ -18,26 +18,26 @@ scratch. To check whether a model really forgot, we looked at its accuracy, at t
 
 ## Team
 
-| Name | What they did |
-|---|---|
-| Aya Daou (A) | Data splits, original and retrained models, live demo, this repo |
-| Marco Bitar (B) | Shared training loop, FT / GA / RL unlearning |
-| Lin Nourredine (C) | Shadow models, membership inference attacks, evaluation |
-| Mateo Bitar (D) | Logging and cost definitions, SalUn, trade-off analysis |
+| Name               | What they did                                                    |
+| ------------------ | ---------------------------------------------------------------- |
+| Aya Daou (A)       | Data splits, original and retrained models, live demo, this repo |
+| Marco Bitar (B)    | Shared training loop, FT / GA / RL unlearning                    |
+| Lin Noureddine (C) | Shadow models, membership inference attacks, evaluation          |
+| Mateo Bitar (D)    | Logging and cost definitions, SalUn, trade-off analysis          |
 
 ## Our results
 
 These are averages over 3 seeds. "LiRA" is the online LiRA true-positive rate at a 1% false-positive rate. Lower
 means the attack finds fewer of the deleted images, and the retrained model is the target to reach.
 
-| Model | Random 5%: forget acc. (%) | Random 5%: LiRA (%) | Mucus: forget acc. (%) | Mucus: test acc. on other 8 classes (%) |
-|---|---|---|---|---|
-| Original | 100.00 | 5.18 | 100.00 | 87.59 |
-| Retrained (target) | 98.90 | 1.02 | 0.00 | 90.01 |
-| FT | 100.00 | 4.91 | 91.62 | 87.02 |
-| GA | 99.99 | 5.00 | 0.54 (failed utility, diagnostic only) | 42.48 |
-| RL | 99.42 | 1.97 | 0.00 | 81.75 |
-| SalUn | 99.89 | 1.68 | 0.00 | 85.07 |
+| Model              | Random 5%: forget acc. (%) | Random 5%: LiRA (%) | Mucus: forget acc. (%)                 | Mucus: test acc. on other 8 classes (%) |
+| ------------------ | -------------------------- | ------------------- | -------------------------------------- | --------------------------------------- |
+| Original           | 100.00                     | 5.18                | 100.00                                 | 87.59                                   |
+| Retrained (target) | 98.90                      | 1.02                | 0.00                                   | 90.01                                   |
+| FT                 | 100.00                     | 4.91                | 91.62                                  | 87.02                                   |
+| GA                 | 99.99                      | 5.00                | 0.54 (failed utility, diagnostic only) | 42.48                                   |
+| RL                 | 99.42                      | 1.97                | 0.00                                   | 81.75                                   |
+| SalUn              | 99.89                      | 1.68                | 0.00                                   | 85.07                                   |
 
 None of the methods passed our success rule. On the random set, a method had to land within 2 standard deviations of
 the retrained models on forget accuracy, LiRA and LiRA AUC. On the mucus set, it had to forget like the retrained
@@ -52,11 +52,13 @@ Can-a-model-forget/
 ├── README.md
 ├── requirements.txt
 ├── splits/       the exact image IDs every experiment used (A)
-├── src/          Python code: splits, model, training, unlearning (A, B, D)
+├── attack_sets/  the frozen attack samples and shadow-model membership table (C)
+├── src/          Python code: splits, model, training, unlearning (A, B, D), attacks and evaluation (C)
 ├── notebooks/    the Kaggle / Colab notebooks we actually ran (A, B, C, D)
-├── analysis/     scripts that summarize the results and make the figures (C, D)
+├── analysis/     scripts that summarize the results and make the figures (D)
 ├── results/      our final result tables, frozen on 9 Dec 2026 (C)
-└── demo/         the Streamlit app we showed at the poster session (A)
+├── docs/         the attack protocol and how-to notes for the evaluation (C)
+└── demo/         the Streamlit app we showed at the poster session (A, C)
 ```
 
 ## Setup
@@ -101,14 +103,14 @@ python make_splits.py --forget-class 4 --out ../splits_check
 Then compare the `fingerprints` in `../splits_check/manifest.json` with the ones in `../splits/manifest.json`.
 They should be:
 
-| Set | Fingerprint |
-|---|---|
-| Non-member pool | `bfc44ad3afb9ea72` |
-| Members | `d99bd145cb26d149` |
-| Random forget set | `d6e24239765f3dc7` |
-| Mucus forget set | `445c53a5bbe4ef18` |
+| Set                  | Fingerprint        |
+| -------------------- | ------------------ |
+| Non-member pool      | `bfc44ad3afb9ea72` |
+| Members              | `d99bd145cb26d149` |
+| Random forget set    | `d6e24239765f3dc7` |
+| Mucus forget set     | `445c53a5bbe4ef18` |
 | Random tuning subset | `f51b1059aa8c6e70` |
-| Mucus tuning subset | `1dee351daad2b160` |
+| Mucus tuning subset  | `1dee351daad2b160` |
 
 ### 2. Original and retrained models
 
@@ -147,10 +149,10 @@ and the original checkpoint archive `orig_s1.zip`.
 
 The final configurations are:
 
-| Scenario | Learning rate | Epochs | Mask ratio |
-|---|---:|---:|---:|
-| Random forgetting | 0.001 | 10 | 50% |
-| Class forgetting | 0.013 | 10 | 50% |
+| Scenario          | Learning rate | Epochs | Mask ratio |
+| ----------------- | ------------: | -----: | ---------: |
+| Random forgetting |         0.001 |     10 |        50% |
+| Class forgetting  |         0.013 |     10 |        50% |
 
 Both configurations use SGD with momentum 0.9, batch size 128,
 zero weight decay, and mixed precision. Each epoch consists
@@ -189,10 +191,51 @@ must be available in Colab's MyDrive as
 `SalUn_Original_Reference_Comparison.zip`, and the original
 checkpoints require authorized access.
 
-### 5. Shadow models and attacks
+### 5. Shadow models, attacks and evaluation
 
-> **TODO (Lin):** how to train the 8 shadow models and run the evaluation that makes the tables in `results/`, and
-> whether any attack code came from somewhere else (then it needs a line in Credits).
+Every number in our tables comes from one evaluation pipeline, run on the same frozen attack samples in
+`attack_sets/`. The members are the deleted (forget-set) images, and the non-members come from the 9,000-image pool
+that no model was trained on. We never use the official test split as non-members, because it comes from a different
+hospital. Members and non-members are balanced in number and class mix.
+
+Put the checkpoints from Google Drive in `checkpoints/` (repo root). Then, from inside `src/`:
+
+```bash
+cd src
+COMMON="--splits ../splits --attack-sets ../attack_sets --data-dir ../data"
+R=../results_check
+
+# 1. Loss-threshold gate on the original models
+python gate.py --checkpoints ../checkpoints/orig-all-none-s*.pt $COMMON --out $R/gate.json
+
+# 2. Accuracies, loss attack and score cache for every checkpoint (finished ones are skipped)
+python evaluate.py --checkpoints ../checkpoints/*.pt $COMMON --results $R
+
+# 3. The 8 shadow models (same recipe as the originals, each on a fixed half of the data)
+for k in 1 2 3 4 5 6 7 8; do
+  python train_shadow.py --k $k --epochs 30 $COMMON --out ../runs --results $R --baseline-table ../logs/baseline_table.csv
+done
+
+# 4. LiRA (online and offline) and RMIA on every evaluated model
+python reference_attacks.py --n-shadow 8 --splits ../splits --attack-sets ../attack_sets --results $R
+
+# 5. Mean ± SD over seeds, gaps to retrained, success and overshoot flags
+python summarize.py --results $R --headline-attack lira_online --n-shadow 8
+```
+
+Then compare `results_check/summary_by_method.csv` with `results/summary_by_method_FROZEN_Dec9.csv`.
+
+On a T4: about 1 minute per checkpoint for step 2, about 9 minutes per shadow model, and under a minute for steps 4
+and 5. The shadow-model score files are also on Google Drive, so you can skip step 3 by copying them into
+`results_check/shadow_scores/`. Which images train which shadow model is fixed in `attack_sets/` (every image is in
+exactly 4 of the 8), so `make_shadow_membership.py` does not need to be run again.
+
+- Tests: `python -m pytest -q tests` (from `src/`; the unit tests take about a minute and need no data).
+- The notebooks that produced our numbers: `notebooks/01–03` (Kaggle, T4).
+- The protocol, fixed on 26 Nov before any unlearning results existed: [`docs/attack_protocol.md`](docs/attack_protocol.md).
+  More detail on each script: [`docs/attacks_and_evaluation.md`](docs/attacks_and_evaluation.md).
+
+No attack code was taken from other repositories (see Credits).
 
 ### 6. Trade-off figures
 
@@ -245,4 +288,10 @@ FT, GA, RL and SalUn models (seed 1) predict, side by side. See [`demo/README.md
 - Our SalUn code is adapted from the official implementation,
   [OPTML-Group/Unlearn-Saliency](https://github.com/OPTML-Group/Unlearn-Saliency)
   (commit `a6e89fd17ff737c24c6aa16c9574469a234ffd91`).
-- The attacks follow LiRA (Carlini et al., 2022) and RMIA (Zarifzadeh et al., 2024).
+- The loss-threshold, LiRA and RMIA attacks are our own implementation of the published methods (Yeom et al., 2018;
+  Carlini et al., 2022; Zarifzadeh et al., 2024); no attack code was copied from other repositories.
+
+## AI use
+
+Generative AI tools were used in parts of this project, as described in Appendix B of our report: ChatGPT by Mateo and
+Claude by Lin, for code review, troubleshooting and drafting. All code was reviewed and run by the team.
