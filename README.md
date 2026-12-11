@@ -134,7 +134,42 @@ command again with `--resume` and it continues from the last saved checkpoint.
 
 ### 3. Unlearning with FT, GA and RL
 
-> **TODO (Marco):** the commands or the notebook to run, and the final learning rates and epochs (report Table C1).
+Use [`notebooks/B_unlearning_ft_ga_rl.ipynb`](notebooks/B_unlearning_ft_ga_rl.ipynb)
+on a Google Colab T4 GPU runtime. The notebook contains the training
+implementation, correctness tests, hyperparameter tuning and final
+multi-seed experiments.
+
+The final configurations are:
+
+| Scenario | Method | Learning rate | Max. epochs |
+| -------- | ------ | ------------: | ----------: |
+| Random   | FT     | 0.003         | 5           |
+| Random   | GA     | 0.001         | 5           |
+| Random   | RL     | 0.003         | 5           |
+| Class    | FT     | 0.010         | 5           |
+| Class    | GA     | 0.000025      | 10          |
+| Class    | RL     | 0.013         | 10          |
+
+All runs use SGD with momentum 0.9, zero weight decay,
+batch size 128, and mixed precision.
+
+Class GA is retained as a failed-utility diagnostic because
+none of its four tuning configurations met the utility constraint.
+
+The notebook documents the required input archives and verifies
+their SHA-256 hashes before training.
+
+- Set `RUN_TUNING=True` to reproduce the 24 tuning configurations.
+- Set `RUN_FINAL=True` to reproduce the 18 final runs across seeds 1–3
+  using the locked historical selection.
+
+The consolidated notebook preserves the original implementation
+and naming conventions. Historical executed notebooks, checkpoints
+and logs remain in the shared project archive. The consolidated
+workflow has not been rerun end to end.
+
+Final accuracy and membership inference results are obtained
+through the common evaluation pipeline in Section 5.
 
 ### 4. Unlearning with SalUn
 
