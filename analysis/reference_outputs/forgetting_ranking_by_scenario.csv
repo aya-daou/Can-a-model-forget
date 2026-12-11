@@ -1,0 +1,9 @@
+scenario,method,eligibility,forgetting_rank_metric,forgetting_rank_metric_mean,rank_forgetting_gap,n_seeds
+class,rl,eligible,forgetting_gap_pp,0.0,1.0,3
+class,salun,eligible,forgetting_gap_pp,0.0,1.0,3
+class,ft,eligible,forgetting_gap_pp,91.61693333333334,3.0,3
+class,ga,failed_utility_diagnostic,forgetting_gap_pp,0.5366666666666666,,3
+rand,salun,eligible,lira_online_abs_gap_vs_retrain,0.00658,1.0,3
+rand,rl,eligible,lira_online_abs_gap_vs_retrain,0.009463333333333332,2.0,3
+rand,ft,eligible,lira_online_abs_gap_vs_retrain,0.03885,3.0,3
+rand,ga,eligible,lira_online_abs_gap_vs_retrain,0.039836666666666666,4.0,3

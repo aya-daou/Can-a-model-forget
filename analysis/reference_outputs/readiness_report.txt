@@ -1,0 +1,26 @@
+PERSON D TRADE-OFF ANALYSIS READINESS
+====================================
+Evaluation rows: 36
+Cost-log rows: 33
+Unlearning evaluation rows: 24
+Retraining evaluation rows: 6
+Original evaluation rows: 6
+Complete run-level trade-off rows: 24
+
+No missing baseline/evaluation pairs were detected.
+
+Interpretation rules:
+- Forgetting gap in both scenarios: absolute difference in forget_accuracy on the exact forgotten training images from retraining.
+- Class-forgetting utility: test_remaining_accuracy on the eight retained classes; test_forgotten_accuracy is secondary only.
+- Random-forgetting utility: overall test_accuracy.
+- Utility drop: original-model utility accuracy minus unlearned utility accuracy (percentage points).
+- Remaining-class gap to retraining: retrained test_remaining_accuracy minus unlearned test_remaining_accuracy (percentage points).
+- Online LiRA is the headline attack; offline LiRA and RMIA are reported alongside.
+- Random-set forgetting ranking uses the absolute online-LiRA TPR gap to retraining; random panels show online LiRA TPR with original and retrained reference lines.
+- Class-set forgetting ranking uses the absolute forget_accuracy gap on the exact forgotten training images; class utility is the remaining-class accuracy gap to retraining.
+- Supplementary cross-attack check uses max(retrained mean + 2 sample SD, 1% TPR) separately for online LiRA, offline LiRA, and RMIA; it does not replace the pre-registered primary success rule.
+- Cost ratio: (forward examples + backward examples) for unlearning divided by the same count for retraining.
+- Speedup: reciprocal of the cost ratio.
+- Mean and standard deviation are computed across seeds; sample SD (ddof=1) is used.
+- Final evaluation metrics must come from C's shared evaluation master table.
+- A missing value is not replaced with zero and is never imputed.
