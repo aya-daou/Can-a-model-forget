@@ -160,14 +160,34 @@ retain pass.
 The final run manifest for seeds 1–3 is available in
 `person_d/logs/D_SalUn_H8_Run_Manifest.csv`.
 
-The final seed-2/3 execution notebook is not included in the
-current archive. Reported performance metrics are obtained
-using the common evaluation pipeline rather than the tuning
-notebooks.
+The executed final multi-seed workflow is available in
+`notebooks/D_SalUn_Final_MultiSeed_H8_SharedDrive.ipynb`.
+It records the four seed-2/3 experiments and publication
+of the six-run manifest. Reproducing the training requires
+access to the frozen splits and corresponding original
+checkpoints in the project archive.
+
+Reported performance metrics are obtained using the common
+evaluation pipeline rather than the tuning notebooks.
 
 The supplementary reference-style SalUn evaluation results
 and provenance are available in `results/supplementary/`.
 These are separate from the frozen primary results.
+
+The supplementary reference-style implementation package
+is available at
+`person_d/salun/SalUn_Original_Reference_Comparison.zip`.
+
+For reproduction, use
+`notebooks/SalUn_Original_Reference_Comparison_Colab_FIXED.ipynb`
+rather than the earlier notebook inside the ZIP.
+
+The corrected notebook includes the best-configuration
+comparison and subsequent matched-learning-rate experiments.
+Neither replaces the frozen primary results. The package
+must be available in Colab's MyDrive as
+`SalUn_Original_Reference_Comparison.zip`, and the original
+checkpoints require authorized access.
 
 ### 5. Shadow models and attacks
 
