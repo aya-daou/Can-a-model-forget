@@ -4,9 +4,11 @@ torch==2.14.1
 torchvision==0.29.1
 medmnist==3.0.2
 numpy==2.4.6
-# TODO (team): pin the versions of anything else your code imports, e.g. pandas, matplotlib, scipy, scikit-learn
 pandas
 matplotlib
+scipy==1.18.1
+scikit-learn==1.9.1
+pytest
 
 # Person D: SalUn notebook Google Drive integration.
 # Historical versions were not captured in the saved notebook outputs.
