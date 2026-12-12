@@ -1,0 +1,7 @@
+model,run_id,threshold,caught_members,n_members,tpr_at_1pct_fpr_pct,false_alarms,n_non_members,fpr_pct,check
+Original,orig-all-none-s1,3.245881,219,4050,5.41,40,4050,0.99,matches frozen table
+FT,unlearn-rand-ft-s1,3.984292,199,4050,4.91,40,4050,0.99,matches frozen table
+GA,unlearn-rand-ga-s1,3.508128,201,4050,4.96,40,4050,0.99,matches frozen table
+RL,unlearn-rand-rl-s1,2.257166,84,4050,2.07,40,4050,0.99,matches frozen table
+SalUn,unlearn-rand-salun-s1,2.369982,70,4050,1.73,40,4050,0.99,matches frozen table
+Retrained,retrain-rand-none-s1,3.026816,48,4050,1.19,40,4050,0.99,matches frozen table
