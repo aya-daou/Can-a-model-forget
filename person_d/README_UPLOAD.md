@@ -1,3 +1,0 @@
-# Person D handoff
-
-Merge these folders into the repository root; do not replace the team's entire repository. No existing root README or requirements file is overwritten. Replace only sections 4 and 6 of root README.md with the corresponding sections from `person_d/README_sections_4_and_6.md`. Preserve the other members' instructions. Review the notebooks for personal paths and adapt them for your own Colab input directory before execution. The analysis command was verified locally; GPU training was not rerun. The final seed-2/3 execution notebook and official-reference comparison implementation are not present in this package. Raw supplementary evaluation rows and provenance are included.
