@@ -175,7 +175,7 @@ through the common evaluation pipeline in Section 5.
 ### 4. Unlearning with SalUn
 
 The SalUn implementation and correctness tests are available in
-`person_d/salun/`. The executed seed-1 exploratory and tuning
+`src/salun/`. The executed seed-1 exploratory and tuning
 notebooks are available in `notebooks/`.
 
 Use the frozen dataset splits and the corresponding original
@@ -196,7 +196,7 @@ of an incorrect-label forget pass followed by a true-label
 retain pass.
 
 The final run manifest for seeds 1–3 is available in
-`person_d/logs/D_SalUn_H8_Run_Manifest.csv`.
+`analysis/tradeoff_inputs/D_SalUn_H8_Run_Manifest.csv`.
 
 The executed final multi-seed workflow is available in
 `notebooks/D_SalUn_Final_MultiSeed_H8_SharedDrive.ipynb`.
@@ -214,7 +214,7 @@ These are separate from the frozen primary results.
 
 The supplementary reference-style implementation package
 is available at
-`person_d/salun/SalUn_Original_Reference_Comparison.zip`.
+`src/salun/SalUn_Original_Reference_Comparison.zip`.
 
 For reproduction, use
 `notebooks/SalUn_Original_Reference_Comparison_Colab_FIXED.ipynb`
@@ -302,8 +302,12 @@ frozen December 9 master table and original computational-cost
 inputs. All four generated CSV files and both PNG figures
 matched the archived outputs byte for byte.
 
-Wall-clock timing is documented separately in the executed
-same-GPU timing notebook and its corresponding CSV.
+
+Wall-clock timing is documented separately in
+[`D_Week2_Same_GPU_Timing_Check.ipynb`](notebooks/D_Week2_Same_GPU_Timing_Check.ipynb)
+and its corresponding
+[CSV](analysis/tradeoff_inputs/D_Week2_Same_GPU_Timing_Check.csv).
+
 
 ## Final results
 
