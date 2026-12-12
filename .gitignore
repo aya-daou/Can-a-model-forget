@@ -9,3 +9,9 @@ splits_check/
 # Python / Jupyter clutter
 __pycache__/
 .ipynb_checkpoints/
+# Reproduction outputs and local files
+results_check/
+logs/
+demo_attack_data/
+kaggle.json
+.github/modernize/
