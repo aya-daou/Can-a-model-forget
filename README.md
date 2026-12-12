@@ -182,6 +182,10 @@ Use the frozen dataset splits and the corresponding original
 model checkpoint for each seed. The tuning notebook expects
 the integrated archive named `PartD_H1_H3_Integrated_Nov25.zip`
 and the original checkpoint archive `orig_s1.zip`.
+For the seed-1 exploratory and tuning notebooks, download
+`src/salun/D_SalUn_H1_H3_Integrated_Nov25.zip` and rename
+the local copy to `PartD_H1_H3_Integrated_Nov25.zip`.
+Keep the original archive name in this repository.
 
 The final configurations are:
 
