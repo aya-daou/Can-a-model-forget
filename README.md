@@ -335,7 +335,14 @@ FT, GA, RL and SalUn models (seed 1) predict, side by side. See [`demo/README.md
 - The loss-threshold, LiRA and RMIA attacks are our own implementation of the published methods (Yeom et al., 2018;
   Carlini et al., 2022; Zarifzadeh et al., 2024); no attack code was copied from other repositories.
 
+
 ## AI use
 
-Generative AI tools were used in parts of this project, as described in Appendix B of our report: ChatGPT by Mateo and
-Claude by Lin, for code review, troubleshooting and drafting. All code was reviewed and run by the team.
+Generative AI tools were used in parts of this project, as
+described in Appendix B of our report.
+
+- Person D (Mateo): ChatGPT (OpenAI) was used to assist with
+  the SalUn implementation and trade-off analysis code, technical troubleshooting,
+  experimental result verification.
+- Person C (Lin): Claude was used for code review,
+  troubleshooting and drafting.
