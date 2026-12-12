@@ -5,7 +5,7 @@ This package contains the reproducible analysis for the final machine-unlearning
 ## Files
 
 - `D_Tradeoff_Analysis.py`: analysis script.
-- `master_table.csv`: C's final evaluation table used for this run (36 model/scenario rows: 6 original, 6 retrained, 24 unlearned).
+- `results/master_table_FROZEN_Dec9.csv`: C's frozen final evaluation table (36 model/scenario rows: 6 original, 6 retrained, 24 unlearned).
 - `tradeoff_inputs/`: run-level cost inputs from A, B, and D (33 cost records after deduplication).
 - `tradeoff_forgetting_vs_accuracy_loss.png`: two-panel figure, Random and Class.
 - `tradeoff_forgetting_vs_cost.png`: two-panel figure, Random and Class.
@@ -23,14 +23,17 @@ Install dependencies:
 pip install pandas numpy matplotlib
 ```
 
-Run from the project directory:
+Run from the repository root:
 
 ```bash
-python D_Tradeoff_Analysis.py \
-  --master-table 04_results/master_table.csv \
-  --cost-logs tradeoff_inputs \
+python analysis/D_Tradeoff_Analysis.py \
+  --master-table results/master_table_FROZEN_Dec9.csv \
+  --cost-logs analysis/tradeoff_inputs \
   --output-dir D_analysis
 ```
+
+The archived reference outputs are available in
+`analysis/reference_outputs/`.
 
 `--cost-logs` accepts one H2-compatible run-level CSV or a directory containing run-level CSVs and ZIP archives. For ZIP archives, only run-level `runs.csv` members are read. Epoch-level logs, tuning/preliminary files, baseline summary tables, and the separate same-GPU timing check are excluded to avoid duplicate or incompatible cost records.
 
