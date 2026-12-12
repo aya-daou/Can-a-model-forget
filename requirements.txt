@@ -7,3 +7,12 @@ numpy==2.4.6
 # TODO (team): pin the versions of anything else your code imports, e.g. pandas, matplotlib, scipy, scikit-learn
 pandas
 matplotlib
+
+# Person D: SalUn notebook Google Drive integration.
+# Historical versions were not captured in the saved notebook outputs.
+google-api-python-client
+google-auth
+
+# Person D also uses pandas and matplotlib, listed above.
+# Google Colab authentication and Drive mounting require a Colab runtime.
+
