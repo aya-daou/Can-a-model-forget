@@ -1,19 +1,54 @@
-# Final Person D reproducibility handoff
 
-Merge the two directories in this handoff into the repository root; do not replace the existing folders.
+# SalUn Reproducibility
 
-- `notebooks/D_SalUn_Final_MultiSeed_H8_SharedDrive.ipynb`: executed final multi-seed notebook retrieved from Colab Notebooks in Drive. Saved outputs verify all four seed-2/3 runs and publication of the six-run manifest. The notebook uses the original project Drive inputs and writes outputs to shared Drive; it requires authorized Drive access. Do not rerun just to verify the saved outputs.
-- `notebooks/SalUn_Original_Reference_Comparison_Colab_FIXED.ipynb`: corrected executed comparison notebook, including subsequent matched-learning-rate class experiments. The additional matched-LR outputs are exploratory and are not part of the frozen primary results.
-- `person_d/salun/SalUn_Original_Reference_Comparison.zip`: original comparison package, byte-identical to the archive in MyDrive used by the corrected notebook (SHA-256 d2b9a39ab9dd76c6fe227831e89bdb454aca23c824c46889e973a30817facc4d). This includes the reference-style implementation, supporting code, tests, splits and shadow scores. Its internal pre-run status and older notebook predate the corrected executed notebook. Use the corrected notebook in `notebooks/` instead of the older notebook inside the ZIP.
+## Final multi-seed experiments
 
-The primary results remain frozen. Supplementary evaluation evidence already lives in `results/supplementary/`. No new training was performed for this handoff.
+The executed final multi-seed workflow is available in
+[D_SalUn_Final_MultiSeed_H8_SharedDrive.ipynb](../notebooks/D_SalUn_Final_MultiSeed_H8_SharedDrive.ipynb).
 
-## Main README Section 4 amendment
+Its saved outputs document the four seed-2/3 experiments and
+publication of the six-run manifest. Reproducing the training
+requires authorized access to the frozen project inputs and
+corresponding original checkpoints on Google Drive.
 
-Replace the sentence "The final seed-2/3 execution notebook is not included in the current archive." with:
+The final run manifest is available in
+[analysis/tradeoff_inputs](../analysis/tradeoff_inputs/).
 
-The executed final multi-seed workflow is available in `notebooks/D_SalUn_Final_MultiSeed_H8_SharedDrive.ipynb`. It records the four seed-2/3 experiments and publication of the six-run manifest; reproducing the training requires access to the frozen splits and corresponding original checkpoints in the project archive.
+## Original versus adapted SalUn
 
-After the existing supplementary-results paragraph add:
+Use the corrected executed notebook:
+[SalUn_Original_Reference_Comparison_Colab_FIXED.ipynb](../notebooks/SalUn_Original_Reference_Comparison_Colab_FIXED.ipynb).
 
-The supplementary reference-style implementation package is available at `person_d/salun/SalUn_Original_Reference_Comparison.zip`. For reproduction use `notebooks/SalUn_Original_Reference_Comparison_Colab_FIXED.ipynb`, rather than the earlier notebook inside the ZIP. The corrected notebook includes the best-configuration comparison and subsequent matched-learning-rate experiments; neither replaces the frozen primary results. The package must be available in Colab's MyDrive as `SalUn_Original_Reference_Comparison.zip`, and the original checkpoints require authorized access.
+The corresponding implementation package is available at
+[SalUn_Original_Reference_Comparison.zip](../src/salun/SalUn_Original_Reference_Comparison.zip).
+
+SHA-256 checksum:
+
+`d2b9a39ab9dd76c6fe227831e89bdb454aca23c824c46889e973a30817facc4d`
+
+This package contains the reference-style implementation,
+supporting code, tests, frozen splits and shadow scores.
+
+The older notebook inside the ZIP predates the corrected
+executed notebook. Use the corrected notebook instead.
+
+For execution, place the package in Colab's MyDrive as
+`SalUn_Original_Reference_Comparison.zip`. Access to the
+original checkpoints is also required.
+
+## Results provenance
+
+The corrected notebook includes the best-configuration
+comparison and subsequent matched-learning-rate experiments.
+The additional matched-learning-rate experiments are exploratory.
+
+The primary results remain frozen as of December 9, 2026.
+Supplementary evaluation evidence is available in
+[results/supplementary](../results/supplementary/).
+
+## Additional documentation
+
+- [SalUn final configurations and run IDs](D_SalUn_H8_README.md)
+- [SalUn implementation and tests](../src/salun/)
+- [Trade-off analysis reproduction](../analysis/D_Tradeoff_Analysis_README.md)
+- [Main repository README](../README.md)
