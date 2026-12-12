@@ -3,6 +3,10 @@
 Run from the Anaconda Prompt, inside this folder:
     conda activate demo
     streamlit run app.py
+
+The "Can an attacker tell?" view also needs, next to this file:
+    attack_tab.py         Lin's helper (standard library only)
+    demo_attack_data/     the three CSVs from Lin's export_demo_scores.py
 """
 from __future__ import annotations
 
@@ -24,6 +28,8 @@ CKPT_DIR = HERE / "checkpoints"
 DATA_DIR = HERE / "data"
 # splits/ next to app.py (laptop copy) or at the repository root (GitHub layout)
 SPLIT_DIR = HERE / "splits" if (HERE / "splits").exists() else HERE.parent / "splits"
+ATTACK_DIR = HERE / "demo_attack_data"
+SHOW_ORDER = ["Original", "Retrained", "FT", "GA", "RL", "SalUn"]  # same order as the prediction cards
 
 CLASS_NAMES = [
     "adipose", "background", "debris", "lymphocytes", "mucus",
@@ -81,6 +87,9 @@ h1 {color: #4B1528; font-weight: 700; margin-bottom: 0;}
 .t-ok {background: #EAF3DE; color: #27500A;}
 .t-bad {background: #FCEBEB; color: #791F1F;}
 .small {font-size: 11px; color: #B4677F; margin-top: 4px;}
+.v-give {color: #791F1F;}
+.v-hide {color: #085041;}
+.section {color: #4B1528; font-size: 18px; font-weight: 600; margin: 1.6rem 0 0.2rem 0;}
 </style>
 """
 
@@ -162,10 +171,94 @@ def img_tag(arr: np.ndarray) -> str:
     return f'<img src="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}">'
 
 
+# ---------------------------------------------------------------- attack view
+@st.cache_resource(show_spinner=False)
+def load_attack():
+    """Lin's per-image LiRA results. Raises if the files are not there yet (errors are not cached)."""
+    from attack_tab import AttackTab
+    return AttackTab(ATTACK_DIR)
+
+
+def attack_cards_html(tab) -> str:
+    """Six cards: how many deleted images the attack catches on each model."""
+    cards = {c["model"]: c for c in tab.cards()}
+    top = max(c["percent"] for c in cards.values()) or 1.0
+    tags = {"Original": '<span class="tag t-remember">before unlearning</span>',
+            "Retrained": '<span class="tag t-forgot">the goal</span>'}
+    out = []
+    for name in SHOW_ORDER:
+        c = cards[name]
+        out.append(f'<div class="card"><div class="name">{name}</div>'
+                   f'<div class="pred">{c["percent"]:.2f}% caught</div>'
+                   f'<div class="bar"><div style="width:{100 * c["percent"] / top:.0f}%"></div></div>'
+                   f'<div class="row"><span class="pct">{c["caught"]} of {c["out_of"]:,} deleted images</span>'
+                   f'{tags.get(name, "")}</div><div class="small">{c["note"]}</div></div>')
+    return f'<div class="cards">{"".join(out)}</div>'
+
+
+def verdict_cards_html(tab, image_id: int) -> str:
+    """Six cards for one deleted image: does each model still give it away?"""
+    verdicts = {v["model"]: v for v in tab.verdicts(image_id)}
+    out = []
+    for name in SHOW_ORDER:
+        v = verdicts[name]
+        cls = "v-give" if v["caught"] else "v-hide"
+        out.append(f'<div class="card"><div class="name">{name}</div>'
+                   f'<div class="pred {cls}">{v["verdict"]}</div>'
+                   f'<div class="row"><span class="pct">score {v["score"]:+.2f} · cut-off {v["threshold"]:.2f}</span></div>'
+                   f'</div>')
+    return f'<div class="cards">{"".join(out)}</div>'
+
+
+def attack_page():
+    st.markdown('<p class="sub">The 4,050 training images deleted in the 5% random scenario, '
+                'attacked on our seed-1 models.</p>', unsafe_allow_html=True)
+    try:
+        tab = load_attack()
+    except Exception as err:  # files from Lin not added yet
+        st.info("The attack results are not here yet. Put attack_tab.py and the demo_attack_data "
+                "folder next to app.py, then restart the app.")
+        st.caption(f"Details: {err}")
+        return
+    st.markdown(f'<div class="hint">{tab.explanation}</div>', unsafe_allow_html=True)
+    st.markdown(attack_cards_html(tab), unsafe_allow_html=True)
+
+    st.markdown('<div class="section">Pick a deleted image</div>', unsafe_allow_html=True)
+    picks = tab.pickable_images()
+    if st.session_state.get("atk_img") not in picks:
+        st.session_state.atk_img = picks[0]
+
+    def new_pick():
+        st.session_state.atk_img = tab.random_pick()
+
+    image_id = st.session_state.atk_img
+    d = load_npz()
+    img = d["train_images"][image_id]
+    label = int(d["train_labels"].reshape(-1)[image_id])
+    c1, c2 = st.columns([1, 1.25], vertical_alignment="center")
+    with c1:
+        st.markdown(f'<div class="pic">{img_tag(img)}</div>', unsafe_allow_html=True)
+    with c2:
+        st.button("Show another deleted image", on_click=new_pick, type="primary", width="stretch")
+        st.markdown(f'<div class="cap">Deleted training image #{image_id} · true class: '
+                    f'<b>{CLASS_NAMES[label]}</b> · one of the {len(picks)} deleted images the attack '
+                    'catches on the original model</div>', unsafe_allow_html=True)
+    st.markdown(verdict_cards_html(tab, image_id), unsafe_allow_html=True)
+    st.caption(tab.summary_line())
+    st.caption("If Retrained says \"Gives it away\", that is a false alarm: it never saw the image. "
+               "The attacker flags about 1% of images a model never saw, and those false alarms land "
+               "mostly on the same unusual images it also flags on the original model.")
+
+
 # ---------------------------------------------------------------- page setup
 st.set_page_config(page_title="Can a model forget?", layout="centered")
 st.markdown(CSS, unsafe_allow_html=True)
 st.title("Can a model forget?")
+view = st.segmented_control("Show", ["What each model predicts", "Can an attacker tell?"],
+                            default="What each model predicts", label_visibility="collapsed")
+if view == "Can an attacker tell?":
+    attack_page()
+    st.stop()
 st.markdown('<p class="sub">Pick a tissue image and see what each model predicts after unlearning.</p>',
             unsafe_allow_html=True)
 
