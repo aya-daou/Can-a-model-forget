@@ -78,7 +78,7 @@ the first time you run a script. PathMNIST comes from MedMNIST v2 (Yang et al., 
 
 All our checkpoints together are about 2 GB, which is too big for GitHub, so they are on Google Drive:
 
-> **TODO:** Google Drive link to `02_checkpoints` ("Anyone with the link can view").
+>**[02_checkpoints on Google Drive](https://drive.google.com/drive/folders/1FUNg2f8aeR63Bbn73vN5AY037IUMNfFB)** (anyone with the link can view)
 
 The file name tells you which model it is: `<stage>-<scenario>-<method>-s<seed>.pt`. For example,
 `orig-all-none-s1.pt` is the original model with seed 1, and `unlearn-class-salun-s3.pt` is SalUn on the mucus set
